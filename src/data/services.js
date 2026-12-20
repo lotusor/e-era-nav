@@ -233,7 +233,7 @@ export const services = [
     slug: 'eacm',
     category: 'members',
     name: 'eacm',
-    description: '统一身份认证与项目入口，一处登录，畅享所有服务',
+    description: '统一身份认证与项目入口，E时代自研竞赛综合服务与管理系统',
     url: 'https://eacm.cn/',
     icon: 'portal',
     tags: ['统一认证', '项目门户'],
