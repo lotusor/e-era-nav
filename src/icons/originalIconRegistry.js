@@ -130,6 +130,15 @@ export const ICON_DEFINITIONS = {
       element('line', { x1: 12, y1: 2, x2: 12, y2: 20 }),
     ],
   },
+  portal: {
+    label: '门户',
+    elements: [
+      element('rect', { x: 3, y: 3, width: 7, height: 7, rx: 1 }),
+      element('rect', { x: 14, y: 3, width: 7, height: 7, rx: 1 }),
+      element('rect', { x: 14, y: 14, width: 7, height: 7, rx: 1 }),
+      element('rect', { x: 3, y: 14, width: 7, height: 7, rx: 1 }),
+    ],
+  },
 }
 
 // ICON_DEFINITIONS 顶层不再整体冻结，以便副导航继续追加本地矢量。
@@ -142,7 +151,7 @@ Object.values(ICON_DEFINITIONS).forEach((definition) => {
   Object.freeze(definition.elements)
   Object.freeze(definition)
 })
-// 注意：保留「17 种原图标」这一事实描述，但顶层不再冻结以便扩展注册。
+// 注意：保留「17 种原图标」这一事实描述，但顶层不再冻结以便扩展注册（成员项目已追加 book、portal）。
 
 export const ALL_ICON_DEFINITIONS = Object.freeze({
   ...ICON_DEFINITIONS,
@@ -168,6 +177,7 @@ export const SERVICE_ICON_REGISTRY = {
   'era-oj': { originalIcon: 'terminal', geometry: { source: 'terminal', color: '#0ea5e9' } },
   'qifa-lab': { originalIcon: 'flask', geometry: { source: 'flask', color: '#10b981' } },
   'duya-note': { originalIcon: 'book', geometry: { source: 'book', color: '#6b7280' } },
+  eacm: { originalIcon: 'portal', geometry: { source: 'portal', color: '#3d8bff' } },
 }
 
 Object.values(SERVICE_ICON_REGISTRY).forEach((config) => {

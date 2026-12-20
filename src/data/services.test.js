@@ -20,19 +20,20 @@ const expectedUrls = {
   'era-oj': 'https://oj.emoera.com/',
   'qifa-lab': 'https://www.qifalab.cn/qifalab-v1/',
   'duya-note': 'https://www.duya.website/',
+  eacm: 'https://eacm.cn/',
 }
 
 describe('service catalog', () => {
-  it('preserves all 18 services in four regions', () => {
+  it('preserves all 19 services in four regions', () => {
     expect(categories).toHaveLength(4)
-    expect(services).toHaveLength(18)
+    expect(services).toHaveLength(19)
     expect(
       categories.map((category) => services.filter((service) => service.category === category.slug).length),
-    ).toEqual([1, 6, 5, 6])
+    ).toEqual([2, 6, 5, 6])
   })
 
   it('uses unique stable slugs and HTTPS destinations', () => {
-    expect(new Set(services.map((service) => service.slug)).size).toBe(18)
+    expect(new Set(services.map((service) => service.slug)).size).toBe(19)
     services.forEach((service) => {
       expect(service.url).toMatch(/^https:\/\//)
       expect(service.name).toBeTruthy()
