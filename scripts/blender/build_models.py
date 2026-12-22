@@ -1,4 +1,4 @@
-"""Build the 18 original navigation sculptures with Blender 5.2+.
+"""Build the 19 original navigation sculptures with Blender 5.2+.
 Run: blender --background --python scripts/blender/build_models.py -- /absolute/repo
 No downloaded assets, textures, or third-party model dependencies.
 """
@@ -324,7 +324,19 @@ def note():
     tube('Feather quill',[(-.23,-.26,-.37),(.18,-.26,.36)],.022,'ivory')
     box('Bookmark',(.31,.02,-.70),(.13,.03,.20),'gold',.015)
 
-for slug,fn in [('era-passport',passport),('era-ide',ide),('era-cloud',cloud),('era-trust',trust),('era-lottery',lottery),('era-id',identity),('era-clipboard',clipboard),('era-registration',registration),('era-image-host',image_host),('era-forum',forum),('era-git',git),('acm-team',acm),('era-team',team),('era-developer',developer),('miaoji-lab',bulb),('era-oj',oj),('qifa-lab',flask),('duya-note',note)]:build(slug,fn)
+
+def eacm():
+    # A portal window with four project tiles and a brass auth crest.
+    box('Portal housing',(0,0,-.02),(1.16,.30,1.06),'ivory',.10)
+    box('Portal screen',(0,-.165,-.04),(.94,.05,.86),'navy',.055)
+    for x,z,mat in [(-.215,.15,'sky'),(.215,.15,'teal'),(-.215,-.23,'coral'),(.215,-.23,'gold')]:
+        box('Project tile',(x,-.205,z),(.30,.045,.30),mat,.04)
+    box('Portal base',(0,.01,-.60),(1.02,.42,.13),'navy',.045)
+    cylinder('Auth crest',(0,-.06,.64),.17,.12,'gold',True)
+    cylinder('Crest keyhole',(0,-.125,.655),.052,.025,'navy',True)
+    box('Crest stem',(0,-.127,.585),(.055,.025,.10),'navy',.014)
+
+for slug,fn in [('era-passport',passport),('era-ide',ide),('era-cloud',cloud),('era-trust',trust),('era-lottery',lottery),('era-id',identity),('era-clipboard',clipboard),('era-registration',registration),('era-image-host',image_host),('era-forum',forum),('era-git',git),('acm-team',acm),('era-team',team),('era-developer',developer),('miaoji-lab',bulb),('era-oj',oj),('qifa-lab',flask),('duya-note',note),('eacm',eacm)]:build(slug,fn)
 
 bpy.ops.object.select_all(action='DESELECT')
 for o in models.values():o.select_set(True)
@@ -336,9 +348,10 @@ for slug,o in models.items():
 (OUT/'navigation-sculptures.json').write_text(json.dumps({'generator':bpy.app.version_string,'models':manifest},indent=2)+'\n')
 
 # A source-file contact sheet with the exact same exported meshes/materials.
+cols=7;rows=(len(models)+cols-1)//cols
 for i,(slug,o) in enumerate(models.items()):
-    col=i%6;row=i//6
-    o.location=((col-2.5)*2.65,(row-1)*3.05,.80)
+    col=i%cols;row=i//cols
+    o.location=((col-(cols-1)/2)*2.45,(row-(rows-1)/2)*3.05,.80)
     o.rotation_euler.z=math.radians(-13)
     bpy.ops.mesh.primitive_cylinder_add(vertices=64,radius=1.02,depth=.13,location=(o.location.x,o.location.y,.025))
     plate=bpy.context.object;plate.name='Display plinth';plate.data.materials.append(M['ivory'])
@@ -360,7 +373,7 @@ for name,loc,power,size,color in [('Key',(-5,-8,13),2300,9,(1,.91,.79)),('Fill',
     light=bpy.context.object;light.name=name;light.data.energy=power;light.data.shape='DISK';light.data.size=size;light.data.color=color
     light.rotation_euler=(Vector((0,0,0))-light.location).to_track_quat('-Z','Y').to_euler()
 bpy.ops.object.camera_add(location=(3,-14,19))
-cam=bpy.context.object;cam.rotation_euler=(Vector((0,0,.4))-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.type='ORTHO';cam.data.ortho_scale=17.8;scene.camera=cam
+cam=bpy.context.object;cam.rotation_euler=(Vector((0,0,.4))-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.type='ORTHO';cam.data.ortho_scale=19.4;scene.camera=cam
 scene.render.engine='CYCLES';scene.cycles.samples=32;scene.cycles.use_denoising=True
 scene.render.resolution_x=1800;scene.render.resolution_y=1120;scene.render.resolution_percentage=100
 scene.view_settings.view_transform='AgX'

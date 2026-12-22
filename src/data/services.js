@@ -229,6 +229,16 @@ export const services = [
     tags: ['笔记', '知识管理'],
     position: [-4.992, 0.75, -4.992],
   },
+  {
+    slug: 'eacm',
+    category: 'members',
+    name: 'eacm',
+    description: '统一身份认证与项目入口，E时代自研竞赛综合服务与管理系统',
+    url: 'https://eacm.cn/',
+    icon: 'portal',
+    tags: ['统一认证', '项目门户'],
+    position: [-3.12, 0.75, -4.992],
+  },
 ]
 
 export const badgeLabels = {

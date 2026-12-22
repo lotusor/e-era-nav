@@ -27,12 +27,13 @@ const expectedMapping = {
   'era-oj': 'terminal',
   'qifa-lab': 'flask',
   'duya-note': 'book',
+  eacm: 'portal',
 }
 
 describe('original icon registry', () => {
-  it('audits all 18 service-to-icon assignments exactly', () => {
+  it('audits all 19 service-to-icon assignments exactly', () => {
     expect(SERVICE_ICON_MAP).toEqual(expectedMapping)
-    expect(Object.keys(SERVICE_ICON_MAP)).toHaveLength(18)
+    expect(Object.keys(SERVICE_ICON_MAP)).toHaveLength(19)
     services.forEach((service) => {
       expect(service.icon).toBe(SERVICE_ICON_MAP[service.slug])
       expect(ICON_DEFINITIONS[service.icon]).toBeDefined()
